@@ -10,6 +10,24 @@ declare global {
   interface Window { dataLayer?: Record<string, unknown>[]; }
 }
 
+const reports = [
+  {
+    title: "Itaú admite cobranças indevidas em cartões durante 14 anos",
+    href: "https://www.metropoles.com/colunas/manoela-alcantara/itau-admite-cobranca-indevida-em-cartoes-de-clientes-ao-longo-de-14-anos",
+    image: "https://i.metroimg.com/ott9HWD3Nggkg7J_0WQ7omy3c81sUOv0D_idswm3Vko/rs:fill:1200:800:1/g:no/q:85/f:webp/plain/https://images.metroimg.com/2026/05/atualizar-boleto-itau.jpg",
+  },
+  {
+    title: "Cobranças atingiram 133 tipos de cartões, incluindo os de redes varejistas",
+    href: "https://www.metropoles.com/colunas/dinheiro-e-negocios/walmart-magazine-luzia-livraria-cultura-cobrancas-indevidas-do-itau-alcancam-133-tipos-de-cartoes",
+    image: "https://i.metroimg.com/36_dMZ9Q7XzCTWGi4JDBHVC6dcPQiGuborohjRr7TxA/rs:fill:1200:800:1/g:no/q:85/f:webp/plain/https://images.metroimg.com/2023/12/20132530/itau-unibanco.jpg",
+  },
+  {
+    title: "O que fazer se você identificou uma cobrança indevida na fatura do Itaú",
+    href: "https://www.metropoles.com/colunas/dinheiro-e-negocios/foi-vitima-de-cobrancas-indevidas-do-itau-saiba-o-que-fazer",
+    image: "https://i.metroimg.com/KMSw_5IYnCfkNlmvOrRiUw9Zfo-ES_jZkQ3GdN6IVrs/rs:fill:1200:800:1/g:no/q:85/f:webp/plain/https://images.metroimg.com/2026/05/itau-banco-cartoes-maquina-luva-laranja-8.jpeg",
+  },
+];
+
 const appUrl = "https://app.auditainteligente.com.br/#analise-cobrancas";
 const officialCaseUrl = "https://www.mpmg.mp.br/portal/menu/comunicacao/noticias/itau-vai-pagar-multas-diarias-se-descumprir-acordo-firmado-com-o-procon-mpmg-e-idec-por-cobrancas-indevidas.shtml";
 const officialCardsUrl = "https://www.itau.com.br/relacoes-com-investidores/noticias/itau-unibanco-lanca-sua-maior-campanha-de-cartoes/?lang=en";
@@ -127,6 +145,25 @@ export function ChargeAnalysisPage() {
         </div>
       </div>
       <p className={`${styles.container} ${styles.caseCaution}`}>O enquadramento no acordo depende de requisitos e provas. A análise da IA Audita não garante ressarcimento nem substitui avaliação jurídica.</p>
+    </section>
+
+    <section className={styles.press} id="metropoles" aria-labelledby="press-title">
+      <div className={styles.container}>
+        <p className={styles.eyebrow}>Na imprensa</p>
+        <h2 id="press-title">O caso Itaú no Metrópoles</h2>
+        <div className={styles.steps}>
+          {reports.map(({ title, href, image }) => (
+            <a key={href} href={href} target="_blank" rel="noopener noreferrer">
+              <Image src={image} unoptimized width={1200} height={800} alt="" referrerPolicy="no-referrer" />
+              <h3>{title}</h3>
+              <span>Leia a reportagem <span aria-hidden="true">↗</span></span>
+            </a>
+          ))}
+        </div>
+        <a className={styles.button} href="https://www.metropoles.com/materias-especiais/metropoles-revelou-cobrancas-indevidas-do-itau-contra-clientes-por-14-anos" target="_blank" rel="noopener noreferrer">
+          Ver o especial completo no Metrópoles <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </section>
 
     <section className={styles.agreementSection} id="acordo-e-via-judicial" aria-labelledby="agreement-title">
