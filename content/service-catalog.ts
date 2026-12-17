@@ -28,6 +28,7 @@ export const serviceGroups: { id: string; name: string; icon: string; text: stri
     { name: "Laudos e exames", text: "Proposta para reunir informações de exames em uma linha do tempo e ajudar a preparar perguntas para o médico.", href: "/servicos/laudos-de-exames", status: "Em desenvolvimento" },
   ] },
   { id: "emissao-certidoes", name: "Emissão Certidões", icon: "file-earmark-text", text: "Documentos judiciais, fiscais e imobiliários organizados por tema e localidade.", services: [
+    { name: "Análises e preços", text: "Veja quais fontes consultar para cada decisão e compare o preço avulso com os pacotes de 50 e 100 análises.", href: "/analises-e-certidoes" },
     { name: "Emissão de certidões", text: "Confira as certidões e consultas por tema e acesse a emissão diretamente no app.", href: "/servicos/emissao-de-certidoes" },
   ] },
   { id: "emissao-processos-judiciais-nacionais", name: "Emissão e baixa Processos Judiciais", icon: "bank", text: "Cópias dos autos para consultar, organizar e encaminhar ao profissional responsável.", services: [

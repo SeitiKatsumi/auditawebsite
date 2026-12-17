@@ -47,7 +47,7 @@ const faqs = [
   ["Preciso ter todos os extratos?", "Você precisa enviar ao menos uma fatura, extrato ou print para começar. Quanto maior o período documentado, mais completa pode ser a análise. Com documentos parciais, o resultado também será parcial."],
   ["Quais arquivos posso enviar?", "A plataforma aceita PDF, PNG, JPG ou JPEG, CSV e TXT, com até 12 MB por arquivo. Você pode selecionar vários documentos na mesma análise."],
   ["O cálculo mostra quanto vou receber?", "Não. O cálculo soma somente valores encontrados nos documentos e confirmados por você como não reconhecidos. Juros, correção, eventual devolução em dobro e outros pedidos dependem do caso e de avaliação jurídica."],
-  ["A IA Audita entra com o processo para mim?", "Não. Quando aplicável, a IA Audita organiza o relatório, prepara um Requerimento de Atermação para revisão e indica os canais oficiais. A conferência e o protocolo final continuam sob responsabilidade da pessoa usuária ou de um profissional."],
+  ["A IA Audita entra com o processo para mim?", "Não. A compra avulsa entrega o relatório em PDF. Se você escolher a rede credenciada, o advogado recebe o caso para revisão após a assinatura. O envio do formulário por si só não abre um processo."],
   ["Quais cartões entram na análise?", "O fluxo atual é voltado a Itaú, Itaucard e referências de cartões emitidos para redes parceiras. O vínculo da marca com o banco e a existência de uma cobrança precisam ser confirmados nos documentos enviados."],
 ];
 
@@ -99,6 +99,7 @@ export function ChargeAnalysisPage() {
         </div>
         <div className={styles.heroActions}>
           <a className={styles.button} href={appUrl} onClick={(event) => goToApp(event, "hero")}>Verificar minhas cobranças do Itaú <span>→</span></a>
+          <a className={styles.sourceLink} href="#tutorial-itau">Assistir ao passo a passo · 2min59</a>
         </div>
         <div className={styles.heroProof}>
           <span>Acordo nacional divulgado pelo MPMG</span><span>Faturas e extratos</span><span>Você confirma cada cobrança</span><span>Relatório em PDF</span>
@@ -258,34 +259,38 @@ export function ChargeAnalysisPage() {
       </div>
     </section>
 
+    <section className={styles.agreementSection} id="tutorial-itau" aria-labelledby="tutorial-title">
+      <div className={`${styles.container} ${styles.tutorial}`}>
+        <div>
+          <p className={styles.kicker}>Tutorial · 2min59</p>
+          <h2 id="tutorial-title">Da fatura ao relatório.</h2>
+          <p>Veja como enviar os arquivos, conferir a estimativa e escolher entre o relatório avulso e o atendimento pela rede credenciada.</p>
+          <p>O exemplo usa dados fictícios. Antes de contratar, confira os preços, as despesas cobertas e as condições do contrato no aplicativo.</p>
+        </div>
+        <video controls playsInline preload="none" poster="/videos/cobrancas-itau.jpg" width="1600" height="900" aria-labelledby="tutorial-title">
+          <source src="/videos/cobrancas-itau.mp4" type="video/mp4" />
+          <track kind="captions" src="/videos/cobrancas-itau.vtt" srcLang="pt-BR" label="Português" />
+          <a href="/videos/cobrancas-itau.mp4">Abrir o tutorial em vídeo</a>
+        </video>
+      </div>
+    </section>
+
     <ChargeReportExample />
 
     <section className={`${styles.agreementSection} ${styles.atermacao}`} id="o-que-voce-recebe" aria-labelledby="atermacao-title">
       <div className={styles.container}>
-        <p className={styles.kicker}>Após a geração no aplicativo</p>
-        <h2 id="atermacao-title">Requerimento de Atermação — Pronto para Uso</h2>
-        <p><strong>Seu documento foi gerado com sucesso!</strong> Essa é a etapa em que você recebe o requerimento elaborado automaticamente com base no seu Relatório Técnico de Análise Financeira, Indébito, Perdas e Danos, contendo a memória de cálculo e a fundamentação para apoiar o pedido de ressarcimento dos seus valores.</p>
-        <h3 className={styles.atermacaoOptions}>Escolha como deseja dar entrada no seu pedido:</h3>
+        <p className={styles.kicker}>Depois da simulação</p>
+        <h2 id="atermacao-title">Como você quer seguir?</h2>
         <div className={styles.agreementGrid}>
           <article>
-            <h3>1. Protocolar você mesmo<br/>Gratuito e sem advogado</h3>
-            <p>Para causas de até 20 salários mínimos que se enquadrem nas regras do Juizado Especial Cível, você pode ingressar por conta própria. O acesso em primeiro grau independe do pagamento de custas, taxas ou despesas, conforme a Lei nº 9.099/95.</p>
-            <p><strong>O que fazer:</strong></p>
-            <ol>
-              <li>Baixe o <strong>Requerimento de Atermação</strong> e o <strong>Relatório Técnico</strong> no aplicativo.</li>
-              <li>Reúna seus documentos pessoais — RG, CPF e comprovante de residência — e os extratos ou faturas analisados.</li>
-              <li>Entregue a documentação no Setor de Atermação do Fórum da sua cidade ou utilize o canal eletrônico disponibilizado pelo Tribunal de Justiça do seu estado. Consulte as regras locais de atendimento e protocolo.</li>
-            </ol>
+            <h3>Comprar o relatório avulso</h3>
+            <p>Baixe o Relatório Técnico de Auditoria Financeira em PDF com os lançamentos analisados e a memória de cálculo. A compra inclui somente o relatório.</p>
+            <p>Você pode apresentá-lo ao seu advogado, buscar a Defensoria Pública conforme os critérios de atendimento ou consultar o Juizado Especial Cível sobre como fazer seu pedido.</p>
           </article>
           <article>
-            <h3>2. Consultar um profissional do Direito</h3>
-            <p>Se você prefere que um especialista cuide dos prazos, das audiências e do acompanhamento do processo do início ao fim, escolha a opção mais adequada ao seu caso.</p>
-            <p><strong>O que fazer:</strong></p>
-            <ul>
-              <li><strong>Advogado de sua confiança:</strong> baixe o arquivo e envie o Relatório Técnico diretamente para o profissional de sua preferência.</li>
-              <li><strong>Defensoria Pública:</strong> caso não tenha condições financeiras de arcar com os custos, solicite atendimento na Defensoria Pública do seu estado, apresentando o relatório. O atendimento está sujeito aos critérios da instituição.</li>
-              <li><strong>Rede credenciada de parceiros:</strong> você também pode solicitar o encaminhamento dos seus dados e do relatório para a rede de advogados parceiros cadastrados, conforme disponibilidade e mediante sua autorização.</li>
-            </ul>
+            <h3>Seguir com a rede de advogados credenciados</h3>
+            <p>Não há entrada nem compra prévia do relatório. Os honorários de êxito são de 30% do valor que você receber. Confira a cobertura de despesas no contrato antes de assinar.</p>
+            <p>Envie a identidade e o comprovante de residência, confira os dados preenchidos e leia a procuração e o contrato. Após a assinatura, o advogado recebe o relatório e os documentos para revisão.</p>
           </article>
         </div>
         <aside className={styles.agreementReport} aria-label="Informação importante sobre o Juizado Especial">

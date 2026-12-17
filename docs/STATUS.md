@@ -24,3 +24,8 @@ A transcrição registra decisões e compromissos, não comprova publicação ou
 ## 2026-10-15 - Relatorio de exemplo na pagina de cobrancas
 - Inserida secao entre os canais de extratos e o requerimento de atermacao. Previa visual e PDF de duas paginas fornecido pelo usuario, valores identificados como exemplo e sujeitos a revisao. Sem dados pessoais no modelo conferido. Componente e CSS isolados; nenhum fluxo de analise alterado.
 - Typecheck e15 testes aprovados; HTML, imagem e PDF HTTP200 em localhost3001, ordem das secoes conferida. PDF renderizado e inspecionado; interface sem verificacao visual no navegador. Sem commit/push/deploy; arquivo nao versionado auditron.png preservado.
+
+## 17/12/2026 — Análises, certidões e acesso ao chat
+- Codex em codex/site-audita-entregas17, com base em origin/main 52055be. Página por mercado e modalidade, navegação, acesso ao chat por QR e tutorial de cobranças. Preservar os arquivos de QA do checkout principal.
+- Página /analises-e-certidoes com nove finalidades, fontes, valores avulsos e pacotes de 50 ou 100 análises. O acesso preserva a modalidade e o volume selecionados. A emissão de certidões avulsas segue separada. QR do rodapé aponta ao chat. Página Itaú apresenta o tutorial v6, as legendas e a diferença entre relatório avulso e rede de advogados.
+- Validação local em Chromium de 320 a 1400 px. Verificados 27 destinos, leitura do QR da tela e do PNG baixado, reprodução de 178,5 s e 62 legendas. Testes 16/16, TypeScript, build Next e ESLint dos arquivos alterados aprovados. A publicação depende da entrada das novas modalidades em produção no aplicativo. Conferir as páginas públicas após o deploy.

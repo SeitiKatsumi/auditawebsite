@@ -43,6 +43,7 @@ export function SiteHeader() {
       <nav id="site-navigation" className={`${styles.nav} ${open ? styles.open : ""}`} aria-label="Navegação principal" onClick={(event) => { if ((event.target as Element).closest("a")) closeNavigation(); }}>
         {!light && !isHome && <Link href="/">Início</Link>}
         <Link href="/central-de-servicos" aria-current={pathname === "/central-de-servicos" ? "page" : undefined}>Central de serviços</Link>
+        <Link href="/analises-e-certidoes" aria-current={pathname === "/analises-e-certidoes" ? "page" : undefined}>Análises e preços</Link>
         <details ref={solutionsRef} className={styles.solutions}>
           <summary>Soluções <span aria-hidden="true">⌄</span></summary>
           <div className={styles.solutionsPanel}>

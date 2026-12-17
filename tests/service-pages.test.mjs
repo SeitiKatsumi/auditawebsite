@@ -94,3 +94,17 @@ test('service landing pages have distinct content, valid assets and honest desti
     }
   }
 });
+
+test('nine analysis prices and both prepaid packages use the app destinations', () => {
+  const offers = readFileSync('app/analises-e-certidoes/Offers.tsx', 'utf8');
+  const prices = Object.fromEntries([...offers.matchAll(/id: "([^"]+)", market: .+?price: (\d+),/g)].map(([, id, n]) => [id, Number(n)]));
+  assert.deepEqual(Object.keys(prices).sort(), ['analise-vendedor', ...sellerApproaches.map(page => page.slug)].sort());
+  for (const [id, price] of Object.entries(prices)) {
+    const standard = ['diagnostico-cpf-cnpj', 'analise-para-locacao'].includes(id);
+    const expanded = ['analise-vendedor', 'analise-de-socios', 'analise-compra-de-empresa'].includes(id);
+    assert.equal(price, standard ? 179 : expanded ? 249 : 199, id);
+  }
+  assert.deepEqual([...offers.matchAll(/count: (\d+), unit: (\d+)/g)].map(([, n, price]) => [Number(n), n * price]), [[50, 5950], [100, 9900]]);
+  assert.ok(offers.includes('?pacote=${count}#${selected.id}'));
+  assert.ok(readFileSync('app/sitemap.ts', 'utf8').includes('/analises-e-certidoes'));
+});

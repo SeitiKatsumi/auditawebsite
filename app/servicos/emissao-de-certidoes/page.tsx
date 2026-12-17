@@ -27,7 +27,7 @@ export default function CertidoesPage() {
         <h1>As certidões certas.<br/><em>Mais clareza antes de decidir.</em></h1>
         <p className={s.lead}>Consulte processos judiciais em âmbito nacional ou solicite certidões diversas por CPF e CNPJ. Escolha o caminho adequado à sua necessidade.</p>
         <p>Consulte as opções por tema e localidade. Da distribuição judicial à regularidade fiscal, encontre o documento adequado à sua necessidade.</p>
-        <div className={s.actions}><a href="#catalogo">Ver o catálogo de certidões ↓</a></div>
+        <div className={s.actions}><a href="#catalogo">Ver o catálogo de certidões ↓</a><Link href="/analises-e-certidoes">Comparar análises e pacotes →</Link></div>
         <p className={s.note}>Disponibilidade, dados exigidos e prazo de emissão dependem da fonte consultada. Confira as condições na plataforma.</p>
       </div>
       <div className={c.entryOptions} aria-label="Escolha o serviço">

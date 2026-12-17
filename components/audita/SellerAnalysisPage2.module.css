@@ -43,3 +43,9 @@
 .press h3{flex:1;margin:22px;line-height:1.35}
 .press .steps a>span{margin:0 22px 22px;color:#60d4ff;font-size:14px;font-weight:800}
 .press .button{display:flex;width:fit-content;margin:auto;text-align:center}
+.agreementSection:has(.tutorial) { scroll-margin-top:44px }
+.tutorial { display:grid; grid-template-columns: 2fr 3fr; align-items:center; gap:clamp(24px,4vw,56px) }
+.tutorial video { width:100%; height:auto; border:1px solid #285575; border-radius:14px }
+.tutorial h2 { margin-bottom:20px }
+.tutorial p+p { margin-top:12px }
+@media (max-width:850px) { .tutorial { grid-template-columns:1fr } }
