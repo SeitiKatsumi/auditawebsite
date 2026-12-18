@@ -39,6 +39,9 @@ const occurrences = [
   ["Seguro de vida", "ITAÚ VIDA", "O nome encontrado é um sinal para conferir, não uma conclusão automática."],
   ["Descrição abreviada", "ITAU SEG AP PF", "A leitura assistida ajuda a localizar descrições bancárias difíceis de entender."],
   ["Após cancelamento", "A cobrança continuou", "Faturas e protocolos ajudam a mostrar se o débito permaneceu depois do pedido de cancelamento."],
+  ["Cartão", "Anuidade e manutenção", "Confira os valores combinados e veja se houve cobrança pela emissão do cartão ou por uma segunda via que você não pediu."],
+  ["Operações", "Saques e transferências", "Compare as datas com os comprovantes. Veja se aparecem tarifas administrativas ou de processamento em duplicidade."],
+  ["Serviços adicionais", "Assistência e benefícios", "Verifique se você solicitou o pacote, os alertas por SMS ou os serviços de terceiros que aparecem na fatura."],
 ];
 
 const faqs = [
@@ -46,7 +49,7 @@ const faqs = [
   ["Quem pode pedir ressarcimento pelo acordo?", "O acordo possui requisitos próprios, como prova da cobrança, registro de reclamação até 18 de dezembro de 2025 e ausência de ressarcimento anterior. Quem descobrir agora uma possível cobrança desde 2011 ainda pode reclamar, pedir cancelamento e avaliar as medidas cabíveis."],
   ["Preciso ter todos os extratos?", "Você precisa enviar ao menos uma fatura, extrato ou print para começar. Quanto maior o período documentado, mais completa pode ser a análise. Com documentos parciais, o resultado também será parcial."],
   ["Quais arquivos posso enviar?", "A plataforma aceita PDF, PNG, JPG ou JPEG, CSV e TXT, com até 12 MB por arquivo. Você pode selecionar vários documentos na mesma análise."],
-  ["O cálculo mostra quanto vou receber?", "Não. O cálculo soma somente valores encontrados nos documentos e confirmados por você como não reconhecidos. Juros, correção, eventual devolução em dobro e outros pedidos dependem do caso e de avaliação jurídica."],
+  ["O cálculo mostra quanto vou receber?", "Não. O total de juros do cartão mostra os encargos encontrados nas faturas. Você confirma quais seguros e tarifas não reconhece. A possibilidade de restituição depende da análise dos documentos e das condições contratadas."],
   ["A IA Audita entra com o processo para mim?", "Não. A compra avulsa entrega o relatório em PDF. Se você escolher a rede credenciada, o advogado recebe o caso para revisão após a assinatura. O envio do formulário por si só não abre um processo."],
   ["Quais cartões entram na análise?", "O fluxo atual é voltado a Itaú, Itaucard e referências de cartões emitidos para redes parceiras. O vínculo da marca com o banco e a existência de uma cobrança precisam ser confirmados nos documentos enviados."],
 ];
@@ -78,28 +81,32 @@ export function ChargeAnalysisPage() {
       <Image src="/images/hero-cobrancas-indevidas.png" fill priority sizes="100vw" alt="Consumidora conferindo faturas e extratos em casa" className={styles.heroImage} />
       <div className={styles.heroShade}/>
       <div className={`${styles.container} ${styles.heroContent}`}>
-        <p className={styles.eyebrow}><span className={styles.caseItauTitle}>Caso Itaú · cobranças de seguros sem consentimento</span></p>
+        <p className={styles.eyebrow}><span className={styles.caseItauTitle}>Caso Itaú · seguros, tarifas e juros do cartão</span></p>
         <h1 className={styles.chargeQuestion}>O Itaú cobrou um seguro que você não contratou?</h1>
         <h2 className={styles.chargeAlert}>A inclusão de seguros sem sua autorização é ILEGAL</h2>
         <div className={styles.chargeLegal}>
           <p className={styles.chargeLegalIntro}>(Art. 39, I do CDC) e dá direito à devolução dos valores. Essa prática abusiva foi comprovada na Ação Civil Coletiva nº 5085307-63.2016.8.13.0024 (TJMG) para cobranças ocorridas desde 2011 até a presente data, em que o Itaú se comprometeu a ressarcir os consumidores.</p>
-          <p className={styles.chargeEvidenceLead}>Confira estes seguros e descrições de lançamentos nas suas faturas e extratos e verifique se houve contratação:</p>
+          <p className={styles.chargeEvidenceLead}>Confira se você contratou os seguros que aparecem nas suas faturas e extratos.</p>
           <ul className={styles.chargeInsuranceList}>
             <li><strong>Prestamista</strong><span>Embutido em empréstimos e financiamentos</span></li>
             <li><strong>Cartão/Bolsa Protegida, Perda e Roubo</strong><span>Tarifas mensais na fatura</span></li>
             <li><strong>Proteção Financeira / Perda de Renda</strong><span>Cobrada para quitar faturas</span></li>
             <li><strong>Acidentes Pessoais / Vida</strong><span>Débitos em conta ou cartão</span></li>
-            <li><strong>Tarifas e Pacotes de Terceiros</strong><span>Assistências não solicitadas</span><span>Envio de mensagem automática</span></li>
             <li><strong>Seguro de AP premiado</strong><span>Seguro AP, AP Premiado ou Seguro Acidentes Pessoais</span></li>
             <li><strong>Ligue bloqueio</strong><span>Confira também variações de grafia dessa descrição</span></li>
             <li><strong>Renda premiada master</strong><span>Renda premiada, Renda premiada master ou Seguro Renda</span></li>
             <li><strong>Acidente pessoal premiado</strong><span>Acidentes pessoais ou Seg. Acidente Pessoal</span></li>
           </ul>
           <p className={styles.chargeCoverage}><strong>Abrangência citada:</strong> cartões Itaú, Itaucard e <a href={appUrl} onClick={(event) => goToApp(event, "partners")} style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}>133 parceiras</a>, como Casas Bahia, Magalu, Ponto e Marisa, etc.</p>
+          <p className={styles.chargeEvidenceLead}>Mesmo sem seguro na fatura, você pode conferir os juros e as tarifas do cartão.</p>
+          <ul className={styles.chargeInsuranceList}>
+            <li><strong>Juros do rotativo e do parcelamento</strong><span>A Audita soma os encargos identificados e sinaliza possíveis sobreposições para você conferir.</span></li>
+            <li><strong>Tarifas e serviços adicionais</strong><span>Confira cobranças de avaliação emergencial de crédito, alertas por SMS, inatividade e serviços de terceiros, inclusive possíveis duplicidades.</span></li>
+          </ul>
         </div>
         <div className={styles.heroActions}>
           <a className={styles.button} href={appUrl} onClick={(event) => goToApp(event, "hero")}>Verificar minhas cobranças do Itaú <span>→</span></a>
-          <a className={styles.sourceLink} href="#tutorial-itau">Assistir ao passo a passo · 2min59</a>
+          <a className={styles.sourceLink} href="#tutorial-itau">Assistir ao passo a passo · 2min45</a>
         </div>
         <div className={styles.heroProof}>
           <span>Acordo nacional divulgado pelo MPMG</span><span>Faturas e extratos</span><span>Você confirma cada cobrança</span><span>Relatório em PDF</span>
@@ -201,7 +208,7 @@ export function ChargeAnalysisPage() {
         </div>
         <div className={styles.agreementReport}>
           <h3>O primeiro passo é documentar o que foi cobrado.</h3>
-          <p>Com suas faturas e extratos, a IA Audita identifica possíveis débitos indevidos e organiza datas, valores e documentos em um relatório técnico. Esse material apoia a avaliação profissional sobre restituição, eventuais encargos e próximos passos. A análise de juros e da evolução de dívidas possui um <Link className={styles.sourceLink} href="/servicos/dividas-bancarias">serviço específico de auditoria financeira</Link>.</p>
+          <p>Com suas faturas e extratos, a IA Audita identifica possíveis débitos indevidos e organiza datas, valores e documentos em um relatório técnico. Esse material apoia a avaliação profissional sobre restituição, eventuais encargos e próximos passos. Para revisar juros do cheque especial e a evolução de dívidas da conta corrente, consulte o serviço de <Link className={styles.sourceLink} href="/servicos/dividas-bancarias">dívidas bancárias</Link>.</p>
           <p>A decisão de ingressar com uma ação deve considerar provas, prazos, custos e riscos. Não há garantia de indenização nem de ganho percentual em relação ao acordo.</p>
           <a className={styles.button} href={appUrl} onClick={(event) => goToApp(event, "agreement")}>Analisar minhas faturas e extratos →</a>
         </div>
@@ -229,14 +236,14 @@ export function ChargeAnalysisPage() {
           <Image src="/images/analise-cobrancas-documentos.png" fill sizes="(max-width: 860px) 100vw, 48vw" alt="Pessoa conferindo lançamentos em documentos financeiros" />
         </div>
         <div className={styles.storyCopy}>
-          <p className={styles.kicker}>Cobranças pequenas. Prejuízo acumulado.</p>
-          <h2>Você pode ter pago por anos sem perceber.</h2>
-          <p>Seguros e proteções costumam aparecer em valores discretos, misturados aos demais itens. A IA Audita percorre seus arquivos, reúne as recorrências e preserva o documento de origem de cada lançamento.</p>
+          <p className={styles.kicker}>Juros do cartão</p>
+          <h2>Parcelou a fatura e o rotativo continuou?</h2>
+          <p>Envie as faturas de antes e depois do parcelamento. A Audita separa os juros do rotativo dos encargos do parcelamento e mostra os valores encontrados em cada grupo.</p>
           <div className={styles.decisionNote}>
-            <span>O caso é do Itaú. A análise é do seu histórico.</span>
-            <p>Somente valores encontrados nos anexos e marcados por você como não reconhecidos entram no cálculo.</p>
+            <span>Como conferir uma possível sobreposição</span>
+            <p>Se os dois encargos aparecerem no mesmo mês, confira se correspondem ao mesmo saldo e ao mesmo período. Uma compra nova ou outro saldo em aberto pode explicar a cobrança.</p>
           </div>
-          <p className={styles.exampleNote}>A análise aponta indícios e estimativas técnicas. Ela não garante restituição, indenização ou resultado judicial.</p>
+          <p className={styles.exampleNote}>O acordo do Itaú trata de seguros. Os juros e as tarifas passam por uma análise separada e qualquer contestação depende dos documentos do seu caso.</p>
           <a className={styles.textLink} href={appUrl} onClick={(event) => goToApp(event, "story")}>Descobrir o que foi cobrado →</a>
         </div>
       </div>
@@ -262,15 +269,15 @@ export function ChargeAnalysisPage() {
     <section className={styles.agreementSection} id="tutorial-itau" aria-labelledby="tutorial-title">
       <div className={`${styles.container} ${styles.tutorial}`}>
         <div>
-          <p className={styles.kicker}>Tutorial · 2min59</p>
+          <p className={styles.kicker}>Tutorial · 2min45</p>
           <h2 id="tutorial-title">Da fatura ao relatório.</h2>
           <p>Veja como enviar os arquivos, conferir a estimativa e escolher entre o relatório avulso e o atendimento pela rede credenciada.</p>
           <p>O exemplo usa dados fictícios. Antes de contratar, confira os preços, as despesas cobertas e as condições do contrato no aplicativo.</p>
         </div>
         <video controls playsInline preload="none" poster="/videos/cobrancas-itau.jpg" width="1600" height="900" aria-labelledby="tutorial-title">
-          <source src="/videos/cobrancas-itau.mp4" type="video/mp4" />
-          <track kind="captions" src="/videos/cobrancas-itau.vtt" srcLang="pt-BR" label="Português" />
-          <a href="/videos/cobrancas-itau.mp4">Abrir o tutorial em vídeo</a>
+          <source src="/videos/cobrancas-itau.mp4?v=7" type="video/mp4" />
+          <track kind="captions" src="/videos/cobrancas-itau.vtt?v=7" srcLang="pt-BR" label="Português" />
+          <a href="/videos/cobrancas-itau.mp4?v=7">Abrir o tutorial em vídeo</a>
         </video>
       </div>
     </section>
@@ -285,7 +292,7 @@ export function ChargeAnalysisPage() {
           <article>
             <h3>Comprar o relatório avulso</h3>
             <p>Baixe o Relatório Técnico de Auditoria Financeira em PDF com os lançamentos analisados e a memória de cálculo. A compra inclui somente o relatório.</p>
-            <p>Você pode apresentá-lo ao seu advogado, buscar a Defensoria Pública conforme os critérios de atendimento ou consultar o Juizado Especial Cível sobre como fazer seu pedido.</p>
+            <p>Você pode levar o relatório ao seu advogado ou buscar a Defensoria Pública conforme os critérios de atendimento.</p>
           </article>
           <article>
             <h3>Seguir com a rede de advogados credenciados</h3>
@@ -293,11 +300,6 @@ export function ChargeAnalysisPage() {
             <p>Envie a identidade e o comprovante de residência, confira os dados preenchidos e leia a procuração e o contrato. Após a assinatura, o advogado recebe o relatório e os documentos para revisão.</p>
           </article>
         </div>
-        <aside className={styles.agreementReport} aria-label="Informação importante sobre o Juizado Especial">
-          <h3>Informação importante sobre o Juizado Especial</h3>
-          <p>Nos termos do <strong>art. 9º da Lei nº 9.099/95</strong>, a assistência de advogado é facultativa em primeiro grau para causas de até 20 salários mínimos. Na fase de recurso, porém, <strong>as partes devem estar representadas por advogado</strong>, conforme o <strong>art. 41, § 2º</strong>, inclusive quando a instituição financeira recorrer. Você pode procurar um advogado habilitado ou a Defensoria Pública, conforme os critérios de atendimento, para atuar perante a Turma Recursal.</p>
-          <a className={styles.sourceLink} href="https://www.planalto.gov.br/ccivil_03/leis/l9099.htm" target="_blank" rel="noopener noreferrer">Consultar a Lei nº 9.099/95</a>
-        </aside>
       </div>
     </section>
 
@@ -337,7 +339,7 @@ export function ChargeAnalysisPage() {
         </div>
         <div className={styles.agreementReport}>
           <h3>Auditoria financeira e organização das provas</h3>
-          <p>Faturas e extratos permitem identificar débitos, datas, descrições e valores. A IA Audita organiza os lançamentos confirmados por você em um relatório técnico para apoiar a contestação e a avaliação profissional. A apuração de juros e da evolução de dívidas faz parte do <Link className={styles.sourceLink} href="/servicos/dividas-bancarias">serviço de auditoria financeira</Link>; cálculos de restituição em dobro e de perdas e danos dependem de análise específica.</p>
+          <p>Faturas e extratos permitem identificar débitos, datas, descrições e valores. A IA Audita organiza os lançamentos confirmados por você em um relatório técnico para apoiar a contestação e a avaliação profissional. O relatório distingue os juros do cartão das cobranças de seguros e tarifas. Eventuais pedidos de restituição ou indenização dependem de avaliação profissional.</p>
         </div>
         <div className={styles.guideStepsLayout}>
           <article className={styles.guideSteps}>
